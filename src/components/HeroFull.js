@@ -4,7 +4,7 @@ import heroImg from '../images/organic1.jpg';
 
 export default function HeroFull(){
   return (
-    <section className="hero-full" aria-labelledby="hero-heading">
+  <section className="hero-full" aria-labelledby="hero-heading" style={{ marginBottom: '45px' }}>
       <div className="hero-bleed">
         <div className="hero-visual-wrap">
           <img src={heroImg} alt="Delivery from Swadh Farms" className="hero-visual"/>
