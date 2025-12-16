@@ -1,0 +1,53 @@
+/* Card styles */
+.card{
+  background: #fff;
+  border-radius:16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:280px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  border: 2px solid transparent;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow: 0 20px 50px rgba(255,145,77,0.2);
+  border-color: var(--color-secondary);
+}
+/* On hover, apply orange -> yellow gradient background and adapt text color */
+.card:hover{
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+}
+.card:hover .card-title,
+.card:hover .card-content,
+.card:hover .trend-sub{color:var(--color-text)}
+.card:hover .card-title{color:#fff}
+.card .card-body{transition:color .2s ease}
+.card-media img{display:block;width:100%;height:auto}
+.card-body{padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card-title{
+  margin:0 0 12px;
+  font-size:1.3rem;
+  color:var(--color-secondary);
+  font-family: 'Playfair Display', serif;
+  font-weight:700;
+  letter-spacing: 0.4px;
+}
+.card-content{
+  color:var(--color-muted);
+  font-size:0.95rem;
+  line-height:1.6;
+  font-weight:500;
+}
+
+@media (max-width:900px){
+  .card{min-height:240px}
+  .card-body{padding:20px}
+  .card-title{font-size:1.15rem}
+}
+@media (max-width:480px){
+  .card{min-height:200px}
+  .card-body{padding:16px}
+  .card-title{font-size:1rem}
+}

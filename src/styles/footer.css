@@ -1,0 +1,168 @@
+/* Footer styles with bubble animation */
+.site-footer {
+  z-index: 1;
+  --footer-background: #FF914D;
+  display: grid;
+  position: relative;
+  width: 100%;
+  min-height: 12rem;
+  margin-top: 3rem;
+}
+
+.bubbles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 1rem;
+  background: var(--footer-background);
+  filter: url('#blob');
+}
+
+.bubble {
+  position: absolute;
+  left: var(--position, 50%);
+  background: var(--footer-background);
+  border-radius: 100%;
+  animation: bubble-size var(--time, 4s) ease-in infinite var(--delay, 0s),
+    bubble-move var(--time, 4s) ease-in infinite var(--delay, 0s);
+  transform: translate(-50%, 100%);
+}
+
+.footer-content {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 3rem;
+  padding: 3rem 2rem;
+  background: var(--footer-background);
+  color: #f5f7fa;
+  width: 100%;
+  text-align: center;
+}
+
+.footer-content a,
+.footer-content p {
+  color: #f5f7fa;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-content a:hover {
+  opacity: 0.8;
+}
+
+.footer-content b {
+  color: white;
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing);
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.footer-content > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.footer-content > div > div {
+  margin: 0.25rem 0;
+  width: 100%;
+}
+
+.footer-content > div > div > a {
+  display: block;
+  margin: 0.35rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-right {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-right p {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+@keyframes bubble-size {
+  0%, 75% {
+    width: var(--size, 4rem);
+    height: var(--size, 4rem);
+  }
+  100% {
+    width: 0rem;
+    height: 0rem;
+  }
+}
+
+@keyframes bubble-move {
+  0% {
+    bottom: -4rem;
+  }
+  100% {
+    bottom: var(--distance, 10rem);
+  }
+}
+
+/* Responsive footer */
+@media (max-width: 1100px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 2.5rem;
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    grid-gap: 2rem;
+    padding: 2rem;
+  }
+
+  .footer-right {
+    grid-column: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    min-height: 10rem;
+  }
+
+  .footer-content {
+    padding: 1.5rem;
+    grid-gap: 1.5rem;
+  }
+
+  .footer-content b {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .footer-content a {
+    font-size: 0.85rem;
+  }
+
+  .footer-right p {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,26 @@
+import React from 'react';
+import './App.css';
+import './styles/pages.css';
+import Header from './components/Header';
+import Banner from './components/Banner';
+import Footer from './components/Footer';
+import { Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import About from './pages/About';
+
+function App() {
+  return (
+    <div className="App site-root">
+      <Header />
+      <main className="site-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
