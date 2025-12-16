@@ -29,7 +29,8 @@ export default function Header() {
         <nav className={`main-nav ${open ? 'open' : ''}`} role="navigation">
           <Link to="/" className="nav-link" onClick={()=>setOpen(false)}>Home</Link>
           <Link to="/about" className="nav-link" onClick={()=>setOpen(false)}>About</Link>
-          <Link to="/" className="cta-link" onClick={()=>setOpen(false)}>Get Fresh</Link>
+          <Link to="/contact" className="nav-link" onClick={()=>setOpen(false)}>Contact</Link>
+          <Link to="/contact" className="cta-link" onClick={()=>setOpen(false)}>Get In Touch</Link>
         </nav>
       </div>
     </header>

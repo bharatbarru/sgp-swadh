@@ -1,18 +1,19 @@
 import React from 'react';
+import AboutSection from '../components/AboutSection';
+import WhyChooseRGP from '../components/WhyChooseRGP';
 
 export default function About() {
-  return (
-    <div className="page page-about container">
-      <h1 className="page-title">About Swadh Farms</h1>
-      <p className="lead">Swadh Farms is committed to healthy food and sustainable agriculture.</p>
-
-      <section>
-        <h2>Our Mission</h2>
-        <p>
-          We grow high-quality produce while regenerating soil, supporting biodiversity, and
-          connecting with our local community.
-        </p>
+  return (<>
+   <section className="contact-hero">
+        <div className="contact-hero-content">
+          <h1>About Us</h1>
+          <p>Know About What We are What We Do</p>
+        </div>
       </section>
-    </div>
-  );
+
+         <AboutSection />
+        <WhyChooseRGP />
+         
+    
+ </> );
 }
